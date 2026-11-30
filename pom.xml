@@ -41,9 +41,19 @@
 
         <dependency>
             <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j-embeddings-bge-small-en-v15</artifactId>
+            <artifactId>langchain4j-easy-rag</artifactId>
             <version>${langchain4j.beta.version}</version>
         </dependency>
 
+        <!--Test4 désactivé : la dépendance bge-small-en-v15 est en commentaire dans pom.xml
+        // pour éviter un conflit avec easy-rag (Test 5). Décommenter les deux pour relancer le Test 4.
+        -->
+<!--
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-embeddings-bge-small-en-v15</artifactId>
+            <version>${langchain4j.beta.version}</version>
+        </dependency>
+-->
     </dependencies>
 </project>

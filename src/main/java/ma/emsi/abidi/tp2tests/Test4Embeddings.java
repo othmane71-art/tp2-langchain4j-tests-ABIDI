@@ -1,3 +1,6 @@
+// Test4 désactivé : la dépendance bge-small-en-v15 est en commentaire dans pom.xml
+// pour éviter un conflit avec easy-rag (Test 5). Décommenter les deux pour relancer le Test 4.
+/*
 package ma.emsi.abidi.tp2tests;
 
 import dev.langchain4j.data.embedding.Embedding;
@@ -32,3 +35,5 @@ public class Test4Embeddings {
         return CosineSimilarity.between(ea, eb);
     }
 }
+
+*/
