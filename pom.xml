@@ -45,6 +45,12 @@
             <version>${langchain4j.beta.version}</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.14.0</version>
+        </dependency>
+
         <!--Test4 désactivé : la dépendance bge-small-en-v15 est en commentaire dans pom.xml
         // pour éviter un conflit avec easy-rag (Test 5). Décommenter les deux pour relancer le Test 4.
         -->
