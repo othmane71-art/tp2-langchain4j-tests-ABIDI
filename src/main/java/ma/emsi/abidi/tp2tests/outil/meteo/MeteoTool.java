@@ -50,7 +50,7 @@ public class MeteoTool {
             JsonObject jsonResponse = gson.fromJson(response, JsonObject.class);
 
             // À remettre en commentaire avant l'étape du logging
-            System.out.println("Réponse de l'API météo : " + response);
+            //System.out.println("Réponse de l'API météo : " + response);
 
             JsonObject daily = jsonResponse.getAsJsonObject("daily");
             int[] precipitationProbabilities = gson.fromJson(
@@ -91,7 +91,7 @@ public class MeteoTool {
             scanner.close();
 
             // À remettre en commentaire avant l'étape du logging
-            System.out.println("Réponse de l'API de géocodage : " + response);
+            //System.out.println("Réponse de l'API de géocodage : " + response);
 
             Gson gson = new Gson();
             JsonObject jsonResponse = gson.fromJson(response, JsonObject.class);
