@@ -9,14 +9,25 @@ Chaque test est une classe avec une méthode `main` qui se lance séparément.
 - **Java** : 25 (`maven.compiler.release`)
 - **LangChain4j** : 1.22.0 (modules beta : 1.22.0-beta32)
 
+## Vue d'ensemble
+
+![Schéma d'architecture du projet](docs/schema.png)
+
+Ce schéma résume l'architecture globale des 7 tests réalisés autour de LangChain4j et de l'API Gemini :
+
+- **Cœur de l'application** : une application Java 25 utilisant LangChain4j 1.22 pour communiquer avec le modèle `gemini-3.5-flash-lite`.
+- **Progression fonctionnelle (Tests 1 à 6)** : premier appel simple au LLM (sans mémoire), mesure du coût en tokens, paramétrage par `PromptTemplate`, calcul de similarité par embeddings (modèle intégré puis `gemini-embedding-001`), puis mise en place du RAG sur un fichier texte (`infos.txt`) et sur un support PDF (`ml.pdf`) avec mémoire de conversation.
+- **Enchaînement d'outils (Test 7)** : pour une question météo donnée par nom de ville, le LLM orchestre lui-même deux outils Java (`getCoordonnees` puis `isPluiePrevue` via Open-Meteo), en 3 requêtes (1 548 tokens au total) avant de formuler la recommandation finale.
+
 ## Sommaire
 
-1. [Prérequis et lancement](#prérequis-et-lancement)
-2. [Structure du projet](#structure-du-projet)
-3. [Description des tests](#description-des-tests)
-4. [Utilisation d'outils : détails](#utilisation-doutils--détails)
-5. [Logging](#logging)
-6. [Observations et limites](#observations-et-limites)
+1. [Vue d'ensemble](#vue-densemble)
+2. [Prérequis et lancement](#prérequis-et-lancement)
+3. [Structure du projet](#structure-du-projet)
+4. [Description des tests](#description-des-tests)
+5. [Utilisation d'outils : détails](#utilisation-doutils--détails)
+6. [Logging](#logging)
+7. [Observations et limites](#observations-et-limites)
 
 ## Prérequis et lancement
 
@@ -31,6 +42,7 @@ Chaque test est une classe avec une méthode `main` qui se lance séparément.
 ```text
 .
 ├── pom.xml
+├── docs/schema.png           # schéma d'architecture du projet
 ├── infos.txt                 # document utilisé par le RAG 1 (Test 5)
 ├── ml.pdf                    # support de cours utilisé par le RAG 2 (Test 6)
 └── src/main/
